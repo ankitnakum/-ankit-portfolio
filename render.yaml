@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: ankit-nakum-portfolio-api
+    env: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: COOKIE_NAME
+        value: ankit_admin_token
+      - key: ADMIN_NAME
+        value: Ankit Nakum
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

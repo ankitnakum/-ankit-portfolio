@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build output
+dist/
+client/dist/
+*.tsbuildinfo
+
+# Environment & secrets (NEVER commit)
+.env
+.env.*
+server/.env
+server/.env.*
+client/.env
+client/.env.*
+!.env.example
+!server/.env.example
+!client/.env.example
+*.pem
+*.key
+
+# Runtime database & uploaded private files
+server/src/data/local-db.json
+server/uploads/*
+!server/uploads/.gitkeep
+!server/uploads/profile.jpg
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
