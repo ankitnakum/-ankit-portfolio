@@ -15,12 +15,12 @@ export function HeroSection({
   const titles = profile.animatedTitles?.length
     ? profile.animatedTitles
     : [
-        'Full Stack Web Developer',
-        'React.js Developer',
-        'Node.js Developer',
-        'MongoDB Developer',
-        'Creative Problem Solver',
-      ];
+      'Full Stack Web Developer',
+      'React.js Developer',
+      'Node.js Developer',
+      'MongoDB Developer',
+      'Creative Problem Solver',
+    ];
 
   const [titleIdx, setTitleIdx] = useState(0);
   const [displayed, setDisplayed] = useState('');
@@ -175,7 +175,11 @@ export function HeroSection({
               <div className="relative h-72 w-72 sm:h-80 sm:w-80 lg:h-96 lg:w-96 rounded-full p-[3px] bg-gradient-to-tr from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE] shadow-2xl shadow-violet-500/25">
                 <div className="h-full w-full overflow-hidden rounded-full bg-[#10172A] p-2">
                   <img
-                    src={profile.profilePhotoUrl || '/profile.jpg'}
+                    src={
+                      profile.profilePhotoUrl?.startsWith('/uploads')
+                        ? `${import.meta.env.VITE_API_URL || ''}${profile.profilePhotoUrl}`
+                        : profile.profilePhotoUrl || '/profile.jpg'
+                    }
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = '/profile.jpg';
                     }}
