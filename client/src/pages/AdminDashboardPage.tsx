@@ -151,11 +151,10 @@ export function AdminDashboardPage() {
                     key={item.id}
                     type="button"
                     onClick={() => setTab(item.id)}
-                    className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${
-                      active
+                    className={`flex shrink-0 items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all ${active
                         ? 'bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6] text-white shadow-md shadow-violet-500/20'
                         : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-white/5'
-                    }`}
+                      }`}
                   >
                     <span className="flex items-center gap-2.5">
                       <Icon className="h-4 w-4" />
@@ -354,7 +353,11 @@ function ProfilePanel({
     <form onSubmit={handleSave} className="glass-card rounded-2xl p-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center gap-5 border-b border-slate-200 dark:border-white/10 pb-6">
         <img
-          src={form.profilePhotoUrl || '/profile.jpg'}
+          src={
+            form.profilePhotoUrl?.startsWith('/uploads')
+              ? `${import.meta.env.VITE_API_URL || ''}${form.profilePhotoUrl}`
+              : form.profilePhotoUrl || '/profile.jpg'
+          }
           alt="Profile"
           className="h-24 w-24 rounded-full object-cover object-top border-2 border-violet-500"
         />
