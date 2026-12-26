@@ -1,4 +1,5 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { api } from '../lib/api';
 import { AdminUser } from '../types/portfolio';
 
@@ -13,10 +14,14 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
   const [admin, setAdmin] = useState<AdminUser | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isAdminRoute);
+  const checkedRef = useRef(false);
 
   const refresh = useCallback(async () => {
+    setLoading(true);
     try {
       const res = await api.get<{ admin: AdminUser }>('/auth/me');
       setAdmin(res.admin);
@@ -28,8 +33,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    refresh();
-  }, [refresh]);
+    // Only probe /api/auth/me on /admin routes to avoid 401 console errors on public pages
+    if (isAdminRoute && !checkedRef.current) {
+      checkedRef.current = true;
+      refresh();
+    }
+  }, [isAdminRoute, refresh]);
 
   const login = async (email: string, password: string) => {
     const res = await api.post<{ admin: AdminUser }>('/auth/login', { email, password });

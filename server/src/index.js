@@ -4,6 +4,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import path from 'path';
+import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { connectDB, isMongoConnected } from './config/db.js';
 import { ensureSeeded } from './data/store.js';
@@ -76,6 +77,20 @@ app.use('/api/*', notFoundHandler);
 
 // Serve built frontend in production if present
 const clientDist = path.join(__dirname, '../../client/dist');
+const clientPublic = path.join(__dirname, '../../client/public');
+
+// Serve robots.txt and llms.txt directly as plain text before SPA fallback
+for (const txtFile of ['robots.txt', 'llms.txt']) {
+  app.get(`/${txtFile}`, (_req, res, next) => {
+    const distFile = path.join(clientDist, txtFile);
+    const publicFile = path.join(clientPublic, txtFile);
+    const target = fs.existsSync(distFile) ? distFile : fs.existsSync(publicFile) ? publicFile : null;
+    if (!target) return next();
+    res.type('text/plain; charset=utf-8');
+    return res.sendFile(target);
+  });
+}
+
 app.use(express.static(clientDist));
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) return next();

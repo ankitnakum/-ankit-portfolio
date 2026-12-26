@@ -3,7 +3,7 @@ import { Home } from 'lucide-react';
 
 export function NotFoundPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4 text-center">
+    <main className="flex min-h-screen flex-col items-center justify-center px-4 text-center">
       <p className="font-mono text-sm font-semibold uppercase tracking-[0.25em] text-cyan-400">
         Error 404
       </p>
@@ -17,6 +17,6 @@ export function NotFoundPage() {
         <Home className="h-4 w-4" />
         Back to Home
       </Link>
-    </div>
+    </main>
   );
 }

@@ -1,0 +1,18 @@
+# Ankit Nakum — Full Stack Web Developer Portfolio
+
+Portfolio website of Ankit Nakum, a Full Stack Web Developer from Gujarat, India building modern, responsive, and dynamic web applications using HTML5, CSS3, JavaScript, React.js, Node.js, and MongoDB.
+
+## Key Pages
+- Home: /
+- About Me: /#about
+- Technical Skills: /#skills
+- Projects: /#projects
+- Education & Experience: /#education
+- Resume: /#resume
+- Contact: /#contact
+
+## Featured Projects
+- RECIPE: /projects/recipe
+- NEWSBOX: /projects/newsbox
+- GAME-INFORMATION: /projects/game-information
+- Product Explorer: /projects/product-explorer
