@@ -62,6 +62,10 @@ export function ProjectDetailPage() {
                   <img
                     src={project.screenshotUrl}
                     alt={project.title}
+                    width={1024}
+                    height={576}
+                    fetchPriority="high"
+                    decoding="async"
                     className="h-72 sm:h-96 w-full object-cover"
                   />
                 ) : (

@@ -29,7 +29,7 @@ export function HomePage() {
         if (active) setError(err instanceof Error ? err.message : 'Unable to load portfolio.');
       })
       .finally(() => {
-        if (active) setTimeout(() => setLoading(false), 300);
+        if (active) setLoading(false);
       });
     return () => {
       active = false;

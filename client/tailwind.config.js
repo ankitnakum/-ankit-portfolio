@@ -19,15 +19,15 @@ export default {
         mono: ['JetBrains Mono', 'monospace'],
       },
       animation: {
-        'gradient-x': 'gradient-x 8s ease infinite',
+        'gradient-x': 'gradient-shift 8s ease infinite',
         'float-slow': 'float 7s ease-in-out infinite',
         'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
         'spin-slow': 'spin 18s linear infinite',
       },
       keyframes: {
-        'gradient-x': {
-          '0%, 100%': { 'background-position': '0% 50%' },
-          '50%': { 'background-position': '100% 50%' },
+        'gradient-shift': {
+          '0%, 100%': { transform: 'translateX(-25%)' },
+          '50%': { transform: 'translateX(25%)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },

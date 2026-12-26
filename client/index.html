@@ -25,13 +25,24 @@
     />
     <meta property="og:image" content="/profile.jpg" />
 
-    <!-- Fonts -->
+    <!-- Preload LCP hero image -->
+    <link rel="preload" as="image" href="/profile.jpg" type="image/jpeg" fetchpriority="high" />
+
+    <!-- Fonts (non-blocking with display=swap) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body class="bg-[#080B14] text-white antialiased selection:bg-violet-500/30 selection:text-white">
     <div id="root"></div>

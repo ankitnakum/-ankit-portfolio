@@ -33,31 +33,62 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE] bg-[length:200%_200%] animate-gradient-x shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400;
+    @apply relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-[#8B5CF6] via-[#3B82F6] to-[#22D3EE] shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400;
+    isolation: isolate;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0 -50%;
+    z-index: -1;
+    background: linear-gradient(90deg, #8B5CF6, #3B82F6, #22D3EE, #8B5CF6);
+    animation: gradient-shift 8s ease infinite;
+    will-change: transform;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold border border-slate-300 dark:border-white/15 bg-white/70 dark:bg-white/5 text-slate-900 dark:text-white hover:border-violet-500/50 hover:bg-violet-500/10 transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold border border-slate-300 dark:border-white/15 bg-white/70 dark:bg-white/5 text-slate-900 dark:text-white hover:border-violet-500/50 hover:bg-violet-500/10 transition-[transform,background-color,border-color] duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400;
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-[#080B14]/80 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/25 transition-all;
+    @apply w-full rounded-xl border border-slate-300 dark:border-white/10 bg-white dark:bg-[#080B14]/80 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/25 transition-[border-color,box-shadow];
   }
 }
 
-/* Animated gradient border wrapper */
+/* Animated gradient border wrapper (GPU-composited transform) */
 .gradient-border {
   position: relative;
+  overflow: hidden;
   border-radius: 1rem;
   padding: 1px;
-  background: linear-gradient(120deg, rgba(139, 92, 246, 0.55), rgba(59, 130, 246, 0.45), rgba(34, 211, 238, 0.55));
-  background-size: 250% 250%;
-  animation: gradient-x 8s ease infinite;
+  isolation: isolate;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0 -50%;
+  z-index: -1;
+  background: linear-gradient(120deg, rgba(139, 92, 246, 0.55), rgba(59, 130, 246, 0.45), rgba(34, 211, 238, 0.55), rgba(139, 92, 246, 0.55));
+  animation: gradient-shift 8s ease infinite;
+  will-change: transform;
 }
 
 .gradient-border-inner {
+  position: relative;
+  z-index: 1;
   border-radius: calc(1rem - 1px);
   @apply bg-white dark:bg-[#10172A];
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    transform: translateX(-25%);
+  }
+  50% {
+    transform: translateX(25%);
+  }
 }
 
 /* Custom scrollbar */

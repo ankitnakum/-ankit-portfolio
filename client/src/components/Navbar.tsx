@@ -117,9 +117,10 @@ export function Navbar({ name = 'Ankit Nakum' }: { name?: string }) {
       <AnimatePresence>
         {open && (
           <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
             className="lg:hidden overflow-hidden border-b border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#080B14]/95 backdrop-blur-xl"
             aria-label="Mobile Navigation"
           >

@@ -359,6 +359,9 @@ function ProfilePanel({
               : form.profilePhotoUrl || '/profile.jpg'
           }
           alt="Profile"
+          width={96}
+          height={96}
+          decoding="async"
           className="h-24 w-24 rounded-full object-cover object-top border-2 border-violet-500"
         />
         <div>

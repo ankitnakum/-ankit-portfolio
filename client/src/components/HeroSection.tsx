@@ -184,6 +184,10 @@ export function HeroSection({
                       (e.currentTarget as HTMLImageElement).src = '/profile.jpg';
                     }}
                     alt={profile.name || 'Ankit Nakum'}
+                    width={384}
+                    height={384}
+                    fetchPriority="high"
+                    decoding="async"
                     className="h-full w-full rounded-full object-cover object-top"
                   />
                 </div>

@@ -109,6 +109,10 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
                     <img
                       src={project.screenshotUrl}
                       alt={project.title}
+                      width={640}
+                      height={360}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
