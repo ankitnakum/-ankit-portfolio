@@ -24,34 +24,32 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
-        <AuthProvider>
-          <BrowserRouter>
-            <AuthProvider>
-              <BackgroundFX />
-              <Toaster
-                position="top-right"
-                toastOptions={{
-                  style: {
-                    background: '#10172A',
-                    color: '#fff',
-                    border: '1px solid rgba(139, 92, 246, 0.35)',
-                    borderRadius: '12px',
-                    fontSize: '13px',
-                  },
-                }}
-              />
-              <Suspense fallback={null}>
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-                  <Route path="/admin/login" element={<AdminLoginPage />} />
-                  <Route path="/admin" element={<AdminDashboardPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-              </Suspense>
-            </AuthProvider>
-          </BrowserRouter>
-        </AuthProvider>
+        <BrowserRouter>
+          <AuthProvider>
+            <BackgroundFX />
+            <Toaster
+              position="top-right"
+              toastOptions={{
+                style: {
+                  background: '#10172A',
+                  color: '#fff',
+                  border: '1px solid rgba(139, 92, 246, 0.35)',
+                  borderRadius: '12px',
+                  fontSize: '13px',
+                },
+              }}
+            />
+            <Suspense fallback={null}>
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                <Route path="/admin/login" element={<AdminLoginPage />} />
+                <Route path="/admin" element={<AdminDashboardPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
+          </AuthProvider>
+        </BrowserRouter>
       </ThemeProvider>
     </MotionConfig>
   );
