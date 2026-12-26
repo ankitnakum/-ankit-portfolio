@@ -358,6 +358,12 @@ function ProfilePanel({
               ? `${import.meta.env.VITE_API_URL || ''}${form.profilePhotoUrl}`
               : form.profilePhotoUrl || '/profile.jpg'
           }
+          onError={(e) => {
+            const img = e.currentTarget as HTMLImageElement;
+            if (!img.src.endsWith('/profile.jpg')) {
+              img.src = '/profile.jpg';
+            }
+          }}
           alt="Profile"
           width={96}
           height={96}
